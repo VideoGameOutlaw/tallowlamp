@@ -69,6 +69,10 @@ struct Gen {
             let f = r.pick(["max", "min", "fmod", "ult"])
             let a = numExpr(depth - 1, vars: vars)
             let b = numExpr(depth - 1, vars: vars)
+            // PUC Lua's math_fmod checks both arguments inside one C call, so which bad argument it
+            // reports depends on the C compiler's evaluation order (gcc and clang differ). Keep the
+            // second argument a number so only the first can be reported.
+            if f == "fmod" { return "math.fmod(\(a), (tonumber(\(b)) or 1))" }
             return "math.\(f)(\(a), \(b))"
         case 4:
             let s = r.pick(["\"0x1p4\"", "\"  12  \"", "\"1e\"", "\"0x\"", "\".5\"", "\"5.\"", "\"9223372036854775808\"", "\"-0\"", "\"inf\"", "\"1E+2\""])
