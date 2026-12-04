@@ -1,0 +1,52 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    container: swift:6.2
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift build -c release
+      - run: swift test
+      - run: sh scripts/conformance.sh .build/release/tallowlamp
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift build -c release
+      - run: swift test
+      - run: sh scripts/conformance.sh .build/release/tallowlamp
+  fuzz:
+    # Differential testing against the reference interpreter, built from the official tarball.
+    runs-on: ubuntu-latest
+    container: swift:6.2
+    steps:
+      - uses: actions/checkout@v4
+      # make, gcc and curl build the reference; time is used by bench.sh. The swift image has none of them.
+      - run: apt-get update && apt-get install -y --no-install-recommends make gcc libc6-dev curl ca-certificates time
+      - run: swift build -c release
+      - name: Build reference Lua 5.4.7
+        run: |
+          lua=$(sh scripts/build-oracle.sh /tmp/oracle)
+          echo "LUA=$lua" >> "$GITHUB_ENV"
+      - run: sh scripts/fuzz.sh 1000 1
+      - run: sh scripts/bench.sh 1
+  web:
+    runs-on: ubuntu-latest
+    container: swift:6.2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: swift build -c release --product tallowlamp
+      - run: sh scripts/build-web.sh
+      - working-directory: web
+        run: npm ci && npx playwright install --with-deps chromium && npx playwright test

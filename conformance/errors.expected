@@ -1,0 +1,61 @@
+false	nil
+false	nil
+false	msg
+2	table
+false	errors.lua:6: at level 1
+false	errors.lua:8: at level 2
+true
+false	handler: errors.lua:12: handled
+true	1	2
+true	7
+true	false	x
+false	errors.lua:16: attempt to index a nil value (local 't')
+false	errors.lua:17: attempt to call a nil value (global 'undefinedfn')
+false	errors.lua:18: attempt to index a nil value (field 'a')
+false	errors.lua:19: attempt to get length of a nil value
+false	errors.lua:20: attempt to perform arithmetic on a table value
+false	errors.lua:21: attempt to index a nil value (field 'y')
+false	errors.lua:22: attempt to call a string value (constant 'x')
+false	errors.lua:23: attempt to index a nil value (upvalue 'up')
+false	errors.lua:24: attempt to perform arithmetic on a nil value
+false	errors.lua:25: attempt to compare string with number
+true	
+false	bad argument #1 to 'setmetatable' (table expected, got number)
+false	bad argument #1 to 'ipairs' (value expected)
+false	bad argument #1 to 'math.floor' (number expected, got string)
+false	bad argument #1 to 'string.sub' (string expected, got no value)
+2
+false	errors.lua:32: trace me	true
+false	assertion failed!
+false	custom assert
+true	true	fine
+false	nil
+false	errors.lua:38: in coroutine
+42
+true	true
+true	nil	[string "x = "]:1: unexpected symbol near <eof>
+nil	[string "x = "]:1: unexpected symbol near <eof>
+nil	[string "return 1 +* 2"]:1: unexpected symbol near '*'
+7	8
+5
+false	loaded:1: from loaded
+function
+42
+false	errors.lua:53: with level 2
+false	L2
+false	errors.lua:58: L3
+false	L3
+false	S
+false	G
+false	errors.lua:62: G3
+false	errors.lua:63: I
+false	T
+false	errors.lua:65: T3
+false	X
+false	PA
+false	L2
+false	errors.lua:70: bad 'for' initial value (number expected, got string)
+false	errors.lua:71: bad 'for' limit (number expected, got table)
+false	errors.lua:72: bad 'for' step (number expected, got boolean)
+false	bad argument #4 to 'table.move' (destination wrap around)
+false	bad argument #4 to 'table.move' (destination wrap around)

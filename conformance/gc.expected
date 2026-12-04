@@ -1,0 +1,13 @@
+true	number	0
+weak keys left	0
+weak values	nil	str	true
+kept	1
+ephemeron cleared	0
+finalized	B,A
+cycles reclaimed	true
+false
+true
+resurrected	table
+500500
+closed upvalue survives	42
+resurrected weak table	true	nil	nil

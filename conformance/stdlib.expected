@@ -1,0 +1,45 @@
+Hä€😀	true
+6	12	104	228	108	108	8364	128512
+1:97 2:233 4:8364 
+4	9	nil	nil	2
+false	invalid UTF-8 code
+121134
+50 76 86 54 64
+true
+4	5	8605720332546353274	-3	427744688660130600
+true	0.2140589904
+false	bad argument #1 to 'math.random' (interval is empty)
+function	nil	table	string	number	thread	nil
+nil	false	nil	nil	nil
+3.1415926535898	inf	-inf	9223372036854775807	-9223372036854775808	4.0	2.5
+0.841471 0.540302 2.718282 2.302585	3.0	2.0
+number	number	86400
+1971-01-01 00:00:00	001 Thu Jan
+true	0	Lua 5.4	true	true
+true
+nil	true	3
+1
+1	nil
+   ab|	1 2 3
+0	1	1.0	4.0	3.0	-4
+4	true
+1970-01-01 Thu Thursday Jan January Jan 1970-W01-4 70 00 00 001 19  1 12 AM 12:00:00 AM 4 01/01/70 00:00 00:00:00 70 Thu Jan  1 00:00:00 1970|01/01/70|00:00:00|
+|	|%
+2009-01-01 Thu Thursday Jan January Jan 2009-W01-4 09 00 00 001 20  1 12 AM 12:00:00 AM 4 01/01/09 00:00 00:00:00 09 Thu Jan  1 00:00:00 2009|01/01/09|00:00:00|
+|	|%
+2009-12-31 Thu Thursday Dec December Dec 2009-W53-4 09 52 52 365 20 31 12 AM 12:00:00 AM 4 12/31/09 00:00 00:00:00 09 Thu Dec 31 00:00:00 2009|12/31/09|00:00:00|
+|	|%
+2005-01-01 Sat Saturday Jan January Jan 2004-W53-6 04 00 00 001 20  1 12 AM 12:00:00 AM 6 01/01/05 00:00 00:00:00 05 Sat Jan  1 00:00:00 2005|01/01/05|00:00:00|
+|	|%
+2000-02-29 Tue Tuesday Feb February Feb 2000-W09-2 00 09 09 060 20 29 12 AM 12:00:00 AM 2 02/29/00 00:00 00:00:00 00 Tue Feb 29 00:00:00 2000|02/29/00|00:00:00|
+|	|%
+1938-04-24 Sun Sunday Apr April Apr 1938-W16-7 38 17 16 114 19 24 10 PM 10:13:20 PM 0 04/24/38 22:13 22:13:20 38 Sun Apr 24 22:13:20 1938|04/24/38|22:13:20|
+|	|%
+0001-01-01 Mon Monday Jan January Jan 0001-W01-1 01 00 01 001 00  1 12 AM 12:00:00 AM 1 01/01/01 00:00 00:00:00 01 Mon Jan  1 00:00:00 0001|01/01/01|00:00:00|
+|	|%
+héllo 1970 wörld 70 59 1970
+false	bad argument #1 to 'os.date' (invalid conversion specifier '%Ez abc')
+false	bad argument #1 to 'os.date' (invalid conversion specifier '%')
+false	bad argument #1 to 'os.date' (invalid conversion specifier '%Q-x')
+false	date result cannot be represented in this installation
+generational	incremental	generational

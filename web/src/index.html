@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tallowlamp: Lua 5.4 bytecode stepper</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <canvas id="flame" width="40" height="56" aria-hidden="true"></canvas>
+  <div class="title">
+    <h1>Tallowlamp</h1>
+    <p class="tagline">Lua 5.4 written in Swift: a register-based bytecode VM with its own garbage collector.</p>
+  </div>
+</header>
+<main>
+  <section class="controls" aria-label="Stepper controls">
+    <label class="field">Example
+      <select id="example" aria-label="Example"></select>
+    </label>
+    <div class="buttons">
+      <button type="button" id="prev">Previous step</button>
+      <button type="button" id="play">Play</button>
+      <button type="button" id="next">Next step</button>
+    </div>
+    <label class="field slider">Step
+      <input type="range" id="step" min="0" max="0" value="0" aria-label="Step">
+    </label>
+    <p id="status" class="status" aria-live="polite">Step 0 of 0</p>
+  </section>
+  <p id="about" class="about"></p>
+  <div class="grid">
+    <section class="panel" aria-labelledby="h-src">
+      <h2 id="h-src">Source</h2>
+      <ol id="source" class="code"></ol>
+    </section>
+    <section class="panel" aria-labelledby="h-bc">
+      <h2 id="h-bc">Bytecode <span id="fname" class="dim"></span></h2>
+      <ol id="bytecode" class="code"></ol>
+    </section>
+    <section class="panel" aria-labelledby="h-regs">
+      <h2 id="h-regs">Registers <span id="depth" class="dim"></span></h2>
+      <table id="regs" class="regs"><tbody></tbody></table>
+    </section>
+    <section class="panel" aria-labelledby="h-out">
+      <h2 id="h-out">Output</h2>
+      <pre id="output" class="output"></pre>
+      <h2 id="h-gc">Collector</h2>
+      <ul id="gc" class="gc"></ul>
+    </section>
+  </div>
+  <p class="note">This page does not run Lua in the browser. It replays traces recorded by the native Swift engine
+    (<code>tallowlamp --trace</code>): every executed instruction with its registers, the call depth and the
+    collector's phases. There is no WebAssembly build.
+    Source: <a href="https://github.com/VideoGameOutlaw/tallowlamp">github.com/VideoGameOutlaw/tallowlamp</a>.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

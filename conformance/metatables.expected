@@ -1,0 +1,24 @@
+(4,6)	(-2,-2)	11	(2,4)	(-1,-2)	true	true	true	true	false	2
+(1,2)(3,4)	(1,2)!	!(1,2)	1	idiv	mod	pow	div	band	shl	bnot
+false	true
+foo?	1?	nil
+m	d	nil
+a=1 b=3	2
+nil	5
+locked	false	cannot change a protected metatable
+true	xx
+42
+MyType: ADDR
+false	metatables.lua:47: attempt to perform arithmetic on a MyType value (upvalue 'named')
+false	metatables.lua:48: attempt to compare two table values
+false	metatables.lua:49: attempt to compare number with string
+false	metatables.lua:50: attempt to concatenate a table value
+true	true	false
+in block
+closing	nil
+closing	oops
+false	oops
+pairs mm	1	one
+5	true	9
+Q
+42	42

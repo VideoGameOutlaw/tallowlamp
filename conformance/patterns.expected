@@ -1,0 +1,25 @@
+7	3	nil	2	2
+1	nil	6	nil
+key	2024	01	15
+3	trim	nil	c
+[[nested]]	(a(b)c)	THE
+X (X) X	<hello> <world>	-a-b-c-	4
+heLLo	Bob is 42	2
+ABC DEF	aabbcc	a%c	1
+two one three	bba	x=1	2
+abc	x	2	a
+a:1 b:2 c:3 
+[one][two][three]
+1 2 3 4 
+3	hello	123	1F
+true	.	x	]
+h	H			,
+1	nil	2+2	x
+false	malformed pattern (ends with '%')
+false	malformed pattern (missing ']')
+false	invalid capture index %1
+true	xbc	1
+false	invalid capture index %2
+hello world	key	nil	aaab
+ababab	false	invalid replacement value (a boolean)
+-12.5e3	 Camel Case String	3

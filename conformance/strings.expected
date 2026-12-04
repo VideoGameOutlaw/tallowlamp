@@ -1,0 +1,61 @@
+12	12	Hello	World	Hel		Hello, World	World
+HELLO, WORLD	hello, world	dlroW ,olleH	Hello, World|Hello, World		ababab
+72	100	72	Hi
+5 items	2	3	true	ABCHI
+tab	new\line	single "q"	long
+string	with ]] inside
+true	true	true	false	true
+1, 2, three, 4.5		b-c
+"line1\
+line2\9\0zero\"quote\\"	0x1.5555555555555p-2	42	0x8000000000000000
+[   ab][ab   ][ab][    x]
+[   42][42   ][00042][+42][ 42][007][ff][FF][0xff][10][010][A]
+[     3.142][1.23e+04  ][+0.000123][3.][-000002.50][1E-10][100000][1e+06][1e-05]
+nil true true	 99.4%	0.10000000000000000555
+false	bad argument #2 to 'string.format' (number has no integer representation)
+false	invalid conversion '%y' to 'format'
+false	bad argument #1 to 'string.rep' (string expected, got no value)
+xxx	3	3
+true	12.0	-0.0	inf	-inf
+12345678910
+3
+100	0	0	0
+-2	12	1	1	5
+hello	abc	8	1.5	9
+1	2
+"cr\13lf\
+\0001\127"
+%+x	false	invalid conversion specification: '%+x'
+%#d	false	invalid conversion specification: '%#d'
+%05s	false	invalid conversion specification: '%05s'
+% c	false	invalid conversion specification: '% c'
+%.3c	false	invalid conversion specification: '%.3c'
+%#i	false	invalid conversion specification: '%#i'
+%-+5d|	true	+10  |
+%#o	true	012
+%+.3e	true	+1.000e+01
+%1.2.3f	false	invalid conversion specification: '%1.2.3f'
+%123d	false	invalid conversion specification: '%123d'
+%5.123f	false	invalid conversion specification: '%5.123f'
+%0-5d|	true	10   |
+%05.1s	false	invalid conversion specification: '%05.1s'
+false	bad argument #2 to 'string.format' (no value)
+false	bad argument #3 to 'string.format' (no value)
+false	bad argument #2 to 'string.format' (no value)
+false	invalid conversion '%' to 'format'
+false	invalid conversion '%10' to 'format'
+false	invalid format (too long)
+150	99	150
+[string "x = '\q'"]:1: invalid escape sequence near ''\q'
+[string "x = 'ab\n\300'"]:1: decimal escape too large near ''ab
+\300''
+[string "x = '\u{110000000}'"]:1: UTF-8 value too large near ''\u{110000000'
+loaded
+[string "x = '\xg'"]:1: hexadecimal digit expected near ''\xg'
+[string "x = '\x4g'"]:1: hexadecimal digit expected near ''\x4g'
+[string "x = '\u{}'"]:1: hexadecimal digit expected near ''\u{}'
+[string "x = '\u12'"]:1: missing '{' near ''\u1'
+[string "x = '\u{12'"]:1: missing '}' near ''\u{12''
+[string "x = 'abc\"]:1: unfinished string near <eof>
+[string "x = 'abc\..."]:2: unfinished string near <eof>
+6	244	143	191	191

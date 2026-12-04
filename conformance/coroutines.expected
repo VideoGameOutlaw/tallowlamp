@@ -1,0 +1,32 @@
+suspended
+start	1	2
+true	3
+suspended
+got	10
+true	20
+got2	x	y
+true	end	99
+dead	false	cannot resume dead coroutine
+1	2	3	fin
+false	cannot resume dead coroutine
+55
+true	from pcall
+pcall result	true	42
+true	again
+pcall err	false	inside
+true	inner done
+false	coroutines.lua:31: boom
+dead	false	cannot resume dead coroutine
+false	table	7
+false	true
+true	running
+false	attempt to yield from outside a coroutine
+ab	c
+closed by close
+true	dead
+normal dead
+true	2
+2,5,10,17,26
+true	false	cannot resume non-suspended coroutine
+false	coroutines.lua:65: werr
+key	ok

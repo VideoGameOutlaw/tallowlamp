@@ -1,0 +1,13 @@
+11 13 21 23 31 33 
+i1 i2 i3 
+1	2	3
+w1 w3 
+1 3 4 
+nil	[string "goto nowhere"]:1: no visible label 'nowhere' for <goto> at line 1
+nil	[string "do local x ::l1:: end goto l1"]:1: no visible label 'l1' for <goto> at line 1
+nil	[string "goto f; local x; ::f:: print(x)"]:1: <goto f> at line 1 jumps into the scope of local 'x'
+nil	[string "::a:: ::a::"]:1: label 'a' already defined on line 1
+nil	[string "break"]:1: break outside loop at line 1
+after finish
+11,21
+1	3
