@@ -24,22 +24,33 @@ final class Output: @unchecked Sendable {
     }
     func flush() {
         if buf.isEmpty { return }
-        buf.withUnsafeBufferPointer { p in _ = fwrite(p.baseAddress, 1, p.count, stdout) }
-        fflush(stdout)
+        writeAll(1, buf)
         buf.removeAll(keepingCapacity: true)
     }
 }
 
+/// Writes every byte to a file descriptor with POSIX write(2), retrying short writes and EINTR.
+/// (Glibc declares stdout/stderr as mutable globals, which Swift 6 rejects as not concurrency-safe.)
+func writeAll(_ fd: Int32, _ bytes: [UInt8]) {
+    bytes.withUnsafeBufferPointer { p in
+        guard var base = p.baseAddress else { return }
+        var left = p.count
+        while left > 0 {
+            let n = write(fd, base, left)
+            if n > 0 { base += n; left -= n } else if n < 0 && errno == EINTR { continue } else { return }
+        }
+    }
+}
+
 func errWrite(_ s: String) {
-    var b = Array(s.utf8)
-    fwrite(&b, 1, b.count, stderr)
+    writeAll(2, Array(s.utf8))
 }
 
 func makeHost(_ out: Output) -> Tallowlamp.Host {
     let start = ProcessInfo.processInfo.systemUptime
     return Tallowlamp.Host(
         write: { out.write($0) },
-        writeErr: { b in out.flush(); var x = b; fwrite(&x, 1, x.count, stderr) },
+        writeErr: { b in out.flush(); writeAll(2, b) },
         readLine: { out.flush(); return Swift.readLine(strippingNewline: true).map { Array($0.utf8) } },
         clock: { ProcessInfo.processInfo.systemUptime - start },
         time: { Int64(Date().timeIntervalSince1970) },
