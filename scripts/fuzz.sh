@@ -33,4 +33,8 @@ for p in "$OUT"/progs/*.lua; do
   fi
 done
 echo "fuzz: $pass passed, $fail mismatched out of $COUNT programs (seeds $FIRST..$((FIRST + COUNT - 1)))"
-[ "$fail" -eq 0 ] || { echo "mismatches kept in $OUT/fail"; exit 1; }
+if [ "$fail" -ne 0 ]; then
+  echo "mismatches kept in $OUT/fail; the first ones:"
+  for d in $(ls "$OUT"/fail/*.diff | head -3); do echo "== $(basename "$d" .diff)"; head -20 "$d"; done
+  exit 1
+fi
